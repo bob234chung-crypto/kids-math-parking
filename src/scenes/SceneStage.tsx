@@ -11,17 +11,7 @@ import { ElevatorScene } from './ElevatorScene'
 
 export type ViewMode = '3d' | '2d'
 
-// 延遲載入 3D 場景元件
-const SmallParkingScene3D = lazy(() =>
-  import('../scenes3d/SmallParkingScene3D').then((m) => ({
-    default: m.SmallParkingScene3D,
-  })),
-)
-const OrangeParkingScene3D = lazy(() =>
-  import('../scenes3d/OrangeParkingScene3D').then((m) => ({
-    default: m.OrangeParkingScene3D,
-  })),
-)
+// 延遲載入 3D 升降機。停車場改用設計圖，唔再載入 3D 停車場。
 const ElevatorScene3D = lazy(() =>
   import('../scenes3d/ElevatorScene3D').then((m) => ({
     default: m.ElevatorScene3D,
@@ -44,25 +34,10 @@ export function SceneStage({
   const stageKey = `${question.id}-${viewMode}-${replayCount}`
   const handleReplay = () => setReplayCount((n) => n + 1)
 
-  if (viewMode === '3d') {
+  // 停車場用設計圖做背景，車另外疊上去。升降機先用 3D。
+  if (viewMode === '3d' && question.scene === 'elevator') {
     return (
       <Suspense fallback={<div className="loading-3d">載入 3D 畫面中...</div>}>
-        {question.scene === 'small_parking' && (
-          <SmallParkingScene3D
-            key={stageKey}
-            question={question}
-            onReplay={handleReplay}
-            onFallbackTo2D={onFallbackTo2D}
-          />
-        )}
-        {question.scene === 'orange_parking' && (
-          <OrangeParkingScene3D
-            key={stageKey}
-            question={question}
-            onReplay={handleReplay}
-            onFallbackTo2D={onFallbackTo2D}
-          />
-        )}
         {question.scene === 'elevator' && (
           <ElevatorScene3D
             key={stageKey}

@@ -22,6 +22,30 @@ const TOTAL_SLOTS = 10
 // 只用紅、藍、黃三種車色（唔用橙色）
 const CAR_COLORS: CarColor[] = ['red', 'blue', 'yellow']
 
+/**
+ * 兩張設計圖各有 5 個直向車位。
+ * 上面一張係橙 1–5，下面一張係橙 6–10。
+ * 車由下面條馬路駛入車位。
+ */
+const ORANGE_BOARDS = [
+  {
+    src: '/backgrounds/orange-top.jpg',
+    caption: '橙 1–5',
+    startIndex: 0,
+    top: '8%',
+    height: '36%',
+  },
+  {
+    src: '/backgrounds/orange-bottom.jpg',
+    caption: '橙 6–10',
+    startIndex: 5,
+    top: '6%',
+    height: '32%',
+  },
+]
+
+const ORANGE_LEFTS = ['12%', '28%', '45%', '61%', '78%']
+
 /** 建立開頭（setup）嘅 10 個車位 */
 function buildInitialSlots(question: Question): SlotData[] {
   const startCars = question.setup.cars ?? 0
@@ -122,9 +146,6 @@ export function OrangeParkingScene({ question, onReplay }: OrangeParkingScenePro
     }
   }, [question])
 
-  const topRow = slots.slice(0, 5)
-  const bottomRow = slots.slice(5, 10)
-
   return (
     <div className="scene-wrapper">
       {/* 頂部字幕同重播按鈕 */}
@@ -139,47 +160,34 @@ export function OrangeParkingScene({ question, onReplay }: OrangeParkingScenePro
         )}
       </div>
 
-      {/* 橙色停車場：2 行 × 5 個車位（十格框） */}
-      <div className="orange-lot">
-        <div className="lot-header orange-header">橙色停車場（十格框：2 行 × 5 個）</div>
-
-        <div className="ten-frame">
-          {/* 上面一行：橙 1 至 橙 5（由上方駛入／駛出） */}
-          <div className="ten-frame-row">
-            {topRow.map((slot, idx) => (
-              <div key={idx} className="parking-bay orange-bay bay-top">
-                <span className="bay-label">橙 {idx + 1}</span>
-                <div className="bay-car-wrap">
-                  {slot.status !== 'empty' && (
-                    <CarSvg
-                      color={slot.color}
-                      direction="down"
-                      className={`car-top-${slot.status}`}
-                    />
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* 下面一行：橙 6 至 橙 10（由下方駛入／駛出） */}
-          <div className="ten-frame-row">
-            {bottomRow.map((slot, idx) => (
-              <div key={idx + 5} className="parking-bay orange-bay bay-bottom">
-                <span className="bay-label">橙 {idx + 6}</span>
-                <div className="bay-car-wrap">
-                  {slot.status !== 'empty' && (
-                    <CarSvg
-                      color={slot.color}
-                      direction="up"
-                      className={`car-anim-${slot.status}`}
-                    />
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+      {/* 設計圖做背景，10 架車分兩張圖疊上去 */}
+      <div className="art-pair">
+        {ORANGE_BOARDS.map((board) => (
+          <figure key={board.src} className="art-board">
+            <figcaption className="art-caption">{board.caption}</figcaption>
+            <div className="art-stage">
+              <img src={board.src} alt="" />
+              {ORANGE_LEFTS.map((left, idx) => {
+                const slotIndex = board.startIndex + idx
+                const slot = slots[slotIndex]
+                return (
+                  <div
+                    key={slotIndex}
+                    className="art-bay"
+                    style={{ left, top: board.top, width: '12%', height: board.height }}
+                  >
+                    <span className="art-bay-no lot-tag-orange">橙{slotIndex + 1}</span>
+                    {slot.status !== 'empty' && (
+                      <div className={`art-car face-up drive-${slot.status}-bottom`}>
+                        <CarSvg color={slot.color} direction="up" />
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+          </figure>
+        ))}
       </div>
     </div>
   )

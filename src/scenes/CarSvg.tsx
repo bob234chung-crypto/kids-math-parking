@@ -7,8 +7,8 @@ import type { CarColor } from '../types/question'
 interface CarSvgProps {
   /** 車嘅顏色：只可以係 red / blue / yellow */
   color: CarColor
-  /** 車頭方向：'up'（向上泊）或者 'down'（向下泊） */
-  direction?: 'up' | 'down'
+  /** 車頭方向。左右用喺橫向車位，上下用喺直向車位 */
+  direction?: 'up' | 'down' | 'left' | 'right'
   className?: string
 }
 
@@ -33,14 +33,14 @@ const CAR_PALETTE: Record<CarColor, { body: string; roof: string; stroke: string
 
 export function CarSvg({ color, direction = 'up', className = '' }: CarSvgProps) {
   const palette = CAR_PALETTE[color]
-  // 如果車頭向下，將整個圖旋轉 180 度
-  const rotateStyle = direction === 'down' ? { transform: 'rotate(180deg)' } : undefined
+  // 原圖車頭向上，其他方向就轉個角度
+  const rotation = { up: 0, right: 90, down: 180, left: -90 }[direction]
 
   return (
     <svg
       viewBox="0 0 64 96"
       className={`car-svg ${className}`}
-      style={rotateStyle}
+      style={rotation ? { transform: `rotate(${rotation}deg)` } : undefined}
       aria-hidden="true"
     >
       {/* 4 個黑色車轆 */}

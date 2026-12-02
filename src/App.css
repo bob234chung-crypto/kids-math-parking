@@ -1564,6 +1564,123 @@
 }
 
 /* =============================================
+   停車場設計圖背景 + 疊上去嘅車
+   ============================================= */
+.art-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.art-board {
+  margin: 0;
+}
+
+.art-caption {
+  margin: 0 0 6px;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #334155;
+}
+
+.art-stage {
+  position: relative;
+}
+
+.art-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+
+.art-bay {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.art-bay-no {
+  position: absolute;
+  z-index: 2;
+  top: 1px;
+  left: 1px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 247, 214, 0.94);
+  color: #3f3f46;
+  font-size: 0.72rem;
+  font-weight: 900;
+  line-height: 1.45;
+}
+
+.art-bay.is-active .art-bay-no {
+  background: #fde047;
+}
+
+.art-car {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.art-car .car-svg {
+  width: auto;
+  height: 82%;
+  max-width: 90%;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.28));
+}
+
+.drive-entering-right {
+  animation: artInFromRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.drive-leaving-right {
+  animation: artOutToRight 0.7s ease-in both;
+}
+.drive-entering-left {
+  animation: artInFromLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.drive-leaving-left {
+  animation: artOutToLeft 0.7s ease-in both;
+}
+.drive-entering-bottom {
+  animation: artInFromBottom 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.drive-leaving-bottom {
+  animation: artOutToBottom 0.75s ease-in both;
+}
+
+@keyframes artInFromRight {
+  from { transform: translateX(130%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes artOutToRight {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(140%); opacity: 0; }
+}
+@keyframes artInFromLeft {
+  from { transform: translateX(-130%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes artOutToLeft {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(-140%); opacity: 0; }
+}
+@keyframes artInFromBottom {
+  from { transform: translateY(70%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes artOutToBottom {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(80%); opacity: 0; }
+}
+
+/* =============================================
    A4 紙列印專用樣式（@media print）
    每頁嚴格排 8 張咭（2 欄 × 4 行）
    ============================================= */

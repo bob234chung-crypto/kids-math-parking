@@ -41,6 +41,57 @@ const LOT_TITLE_MAP: Record<SmallLotColor, string> = {
   green: '綠色停車場',
 }
 
+/** 一格車位喺背景圖入面嘅位置（百分比） */
+interface BayBox {
+  left: string
+  top: string
+  width: string
+  height: string
+}
+
+interface ArtLot {
+  id: SmallLotColor
+  /** 泊好之後車頭向邊 */
+  facing: 'left' | 'right'
+  /** 由中間馬路邊一邊駛入 */
+  from: 'left' | 'right'
+  bays: BayBox[]
+}
+
+interface ArtBoard {
+  src: string
+  caption: string
+  lots: ArtLot[]
+}
+
+function bays(left: string, tops: string[], height: string): BayBox[] {
+  return tops.map((top) => ({ left, top, width: '17%', height }))
+}
+
+/**
+ * 背景用設計圖（唔會郁嘅部分）。
+ * 黃+綠係入口喺上面嗰張；藍+粉係入口喺下面嗰張。
+ * 每個停車場 3 個橫向車位，由上至下係 1、2、3。
+ */
+const BOARDS: ArtBoard[] = [
+  {
+    src: '/backgrounds/yellow-green.jpg',
+    caption: '黃色停車場　·　綠色停車場',
+    lots: [
+      { id: 'yellow', facing: 'left', from: 'right', bays: bays('15%', ['30%', '52%', '74%'], '13%') },
+      { id: 'green', facing: 'right', from: 'left', bays: bays('67%', ['30%', '52%', '74%'], '13%') },
+    ],
+  },
+  {
+    src: '/backgrounds/blue-pink.jpg',
+    caption: '藍色停車場　·　粉紅色停車場',
+    lots: [
+      { id: 'blue', facing: 'left', from: 'right', bays: bays('15%', ['10%', '33%', '55%'], '12%') },
+      { id: 'pink', facing: 'right', from: 'left', bays: bays('67%', ['10%', '33%', '55%'], '12%') },
+    ],
+  },
+]
+
 /** 建立開始時（setup）嘅 4 個停車場狀態 */
 function buildInitialLots(question: Question): LotSlotsMap {
   const setupLots = question.setup.lots ?? {}
@@ -196,39 +247,39 @@ export function SmallParkingScene({ question, onReplay }: SmallParkingSceneProps
         )}
       </div>
 
-      {/* 四個細停車場（2 × 2 排列，12 個車位一眼睇晒） */}
-      <div className="small-lots-grid">
-        {LOTS_META.map((meta) => {
-          const isActive = activeLot === meta.id
-          return (
-            <div
-              key={meta.id}
-              className={`small-lot lot-${meta.id} ${isActive ? 'is-active' : ''}`}
-            >
-              <div className="lot-header">{meta.title}</div>
-
-              <div className="small-bays-row">
-                {lots[meta.id].map((slot, idx) => (
-                  <div key={idx} className="parking-bay">
-                    <span className="bay-label">
-                      {meta.shortLabel} {idx + 1}
-                    </span>
-
-                    <div className="bay-car-wrap">
+      {/* 兩張設計圖做背景，車另外疊上去，先可以駛入駛出 */}
+      <div className="art-pair">
+        {BOARDS.map((board) => (
+          <figure key={board.src} className="art-board">
+            <figcaption className="art-caption">{board.caption}</figcaption>
+            <div className="art-stage">
+              <img src={board.src} alt="" />
+              {board.lots.map((lot) =>
+                lot.bays.map((box, idx) => {
+                  const slot = lots[lot.id][idx]
+                  const meta = LOTS_META.find((item) => item.id === lot.id)
+                  return (
+                    <div
+                      key={`${lot.id}-${idx}`}
+                      className={`art-bay ${activeLot === lot.id ? 'is-active' : ''}`}
+                      style={box}
+                    >
+                      <span className={`art-bay-no lot-tag-${lot.id}`}>
+                        {meta?.shortLabel}
+                        {idx + 1}
+                      </span>
                       {slot.status !== 'empty' && (
-                        <CarSvg
-                          color={slot.color}
-                          direction="up"
-                          className={`car-anim-${slot.status}`}
-                        />
+                        <div className={`art-car face-${lot.facing} drive-${slot.status}-${lot.from}`}>
+                          <CarSvg color={slot.color} direction={lot.facing} />
+                        </div>
                       )}
                     </div>
-                  </div>
-                ))}
-              </div>
+                  )
+                }),
+              )}
             </div>
-          )
-        })}
+          </figure>
+        ))}
       </div>
     </div>
   )
