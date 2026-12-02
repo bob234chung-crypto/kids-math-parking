@@ -1,7 +1,7 @@
 // =============================================
-// 場景三：升降機（0 至 10 樓，地下 = 0 樓）
-// 左邊：直立升降機槽（11 層一眼睇晒，升降機順滑上落）
-// 右邊：放大顯示升降機入面嘅人仔（方便小朋友數人數）
+// 場景三：升降機（地下至 20 樓，地下 = 0 樓）
+// 四張大廈圖已疊成一張，重覆樓層只留一次
+// 上面：放大顯示升降機入面嘅人仔（方便小朋友數人數）
 // =============================================
 import { useEffect, useRef, useState } from 'react'
 import type { Question, Step } from '../types/question'
@@ -19,77 +19,40 @@ interface PersonSlot {
   status: PersonStatus
 }
 
-/** 升降機槽喺設計圖入面嘅左右位置（四張圖都差唔多） */
+/** 升降機槽喺設計圖入面嘅左右位置 */
 const SHAFT = { left: '16.5%', width: '9.3%' }
 
-interface FloorSpot {
-  top: string
-  height: string
-}
-
-interface BuildingSection {
-  id: string
-  src: string
-  caption: string
-  floors: Record<number, FloorSpot>
-}
+/** 一般樓層嘅升降機箱高度（相對成張大廈圖） */
+const FLOOR_HEIGHT = '3.174%'
 
 /**
- * 四張大廈圖，由天台排到地下。
- * 升降機箱只會出現喺而家樓層所屬嗰張圖。
- * 重疊樓層（例如 4–5 樓、16–17 樓）歸較低或者較高嗰張，避免兩部升降機。
+ * 每層升降機箱嘅 top。
+ * 用疊圖之後嘅像素位置換算，對準粉色槽入面嘅空格。
+ * 地下對準正門玻璃門。
  */
-const SECTIONS: BuildingSection[] = [
-  {
-    id: 'a02',
-    src: '/backgrounds/apt-a02.jpg',
-    caption: '16–20 樓（天台）',
-    floors: {
-      20: { top: '29.6%', height: '11%' },
-      19: { top: '44%', height: '11%' },
-      18: { top: '58.3%', height: '11%' },
-      17: { top: '72.6%', height: '11%' },
-      16: { top: '87%', height: '11%' },
-    },
-  },
-  {
-    id: 'a01',
-    src: '/backgrounds/apt-a01.jpg',
-    caption: '11–15 樓',
-    floors: {
-      15: { top: '25.5%', height: '11%' },
-      14: { top: '39.8%', height: '11%' },
-      13: { top: '54.2%', height: '11%' },
-      12: { top: '68.5%', height: '11%' },
-      11: { top: '82.5%', height: '11%' },
-    },
-  },
-  {
-    id: 'b02',
-    src: '/backgrounds/apt-b02.jpg',
-    caption: '6–10 樓',
-    floors: {
-      10: { top: '4.2%', height: '11%' },
-      9: { top: '18.5%', height: '11%' },
-      8: { top: '32.9%', height: '11%' },
-      7: { top: '47.2%', height: '11%' },
-      6: { top: '61.4%', height: '11%' },
-    },
-  },
-  {
-    id: 'b01',
-    src: '/backgrounds/apt-b01.jpg',
-    caption: '地下–5 樓',
-    floors: {
-      5: { top: '0%', height: '11%' },
-      4: { top: '14.2%', height: '11%' },
-      3: { top: '28.6%', height: '11%' },
-      2: { top: '42.8%', height: '11%' },
-      1: { top: '56.9%', height: '11%' },
-      0: { top: '76%', height: '13%' },
-    },
-  },
-]
+const FLOOR_TOP: Record<number, string> = {
+  20: '8.5%',
+  19: '12.67%',
+  18: '16.8%',
+  17: '20.91%',
+  16: '25.04%',
+  15: '29.18%',
+  14: '33.28%',
+  13: '37.45%',
+  12: '41.56%',
+  11: '45.6%',
+  10: '50.5%',
+  9: '54.63%',
+  8: '58.77%',
+  7: '62.9%',
+  6: '67.01%',
+  5: '71.11%',
+  4: '75.25%',
+  3: '79.41%',
+  2: '83.49%',
+  1: '87.57%',
+  0: '93.07%',
+}
 
 /** 樓層中文名稱 */
 function formatFloor(floor: number): string {
@@ -101,13 +64,6 @@ function buildInitialPeople(count: number): PersonSlot[] {
     id: idx,
     status: 'inside' as const,
   }))
-}
-
-function sectionForFloor(floor: number): BuildingSection {
-  if (floor >= 16) return SECTIONS[0]
-  if (floor >= 11) return SECTIONS[1]
-  if (floor >= 6) return SECTIONS[2]
-  return SECTIONS[3]
 }
 
 function describeStep(step: Step): string {
@@ -135,7 +91,10 @@ export function ElevatorScene({ question, onReplay }: ElevatorSceneProps) {
       : `升降機而家停喺 ${formatFloor(startFloor)}`,
   )
   const [isPlaying, setIsPlaying] = useState(hasAnimation)
-  const activeSectionRef = useRef<HTMLElement>(null)
+  const [imageReady, setImageReady] = useState(false)
+  const scrollerRef = useRef<HTMLDivElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
+  const didFirstScroll = useRef(false)
 
   useEffect(() => {
     const steps = question.steps ?? []
@@ -238,13 +197,26 @@ export function ElevatorScene({ question, onReplay }: ElevatorSceneProps) {
     }
   }, [question, startFloor, startPeople])
 
-  const activeSection = sectionForFloor(floor)
-  const cabinSpot = activeSection.floors[floor]
+  const shownFloor = Math.min(20, Math.max(0, floor))
+  const cabinTop = FLOOR_TOP[shownFloor]
+  const cabinHeight = shownFloor === 0 ? '3.757%' : FLOOR_HEIGHT
 
-  // 樓層一變，就將而家嗰張大廈圖捲到畫面中間
+  // 樓層一變，就將而家嗰層捲到視窗中間
   useEffect(() => {
-    activeSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-  }, [floor])
+    const scroller = scrollerRef.current
+    const stage = stageRef.current
+    if (!scroller || !stage || !imageReady) return
+    const topRatio = Number.parseFloat(cabinTop) / 100
+    const heightRatio = Number.parseFloat(cabinHeight) / 100
+    const cabinY = stage.offsetHeight * topRatio
+    const cabinPx = stage.offsetHeight * heightRatio
+    const target = cabinY - (scroller.clientHeight - cabinPx) / 2
+    scroller.scrollTo({
+      top: Math.max(0, target),
+      behavior: didFirstScroll.current ? 'smooth' : 'auto',
+    })
+    didFirstScroll.current = true
+  }, [cabinTop, cabinHeight, imageReady])
 
   return (
     <div className="scene-wrapper">
@@ -262,70 +234,61 @@ export function ElevatorScene({ question, onReplay }: ElevatorSceneProps) {
 
       {/* 人數放大顯示，方便數。大廈圖喺下面，升降機箱會跟樓層郁。 */}
       <div className="cabin-interior-card apt-people-card">
-          <div className="cabin-interior-header">
-            <span className="cabin-title">升降機入面</span>
-            <span className="cabin-floor-tag">
-              {movingDir === 'up' && '▲ '}
-              {movingDir === 'down' && '▼ '}
-              {formatFloor(floor)}
-            </span>
-          </div>
-
-          <div className="cabin-interior-box">
-            {people.length === 0 ? (
-              <p className="cabin-empty-text">入面冇人</p>
-            ) : (
-              <div className="people-grid">
-                {people.map((person, idx) => (
-                  <div key={person.id} className={`person-slot person-${person.status}`}>
-                    <PersonSvg colorIndex={idx} />
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <p className="cabin-ground-note">提提你：地下 = 0 樓</p>
+        <div className="cabin-interior-header">
+          <span className="cabin-title">升降機入面</span>
+          <span className="cabin-floor-tag">
+            {movingDir === 'up' && '▲ '}
+            {movingDir === 'down' && '▼ '}
+            {formatFloor(floor)}
+          </span>
         </div>
 
-      {/* 由天台到地下。而家樓層嗰張圖先顯示升降機箱。 */}
-      <div className="art-pair">
-        {SECTIONS.map((section) => {
-          const isActive = section.id === activeSection.id
-          return (
-            <figure
-              key={section.id}
-              className={`art-board ${isActive ? 'is-active-section' : ''}`}
-              ref={isActive ? activeSectionRef : undefined}
-            >
-              <figcaption className="art-caption">{section.caption}</figcaption>
-              <div className="art-stage">
-                <img src={section.src} alt="" />
-                {isActive && cabinSpot && (
-                  <div
-                    className="apt-cabin"
-                    style={{
-                      left: SHAFT.left,
-                      width: SHAFT.width,
-                      top: cabinSpot.top,
-                      height: cabinSpot.height,
-                      transitionDuration: `${moveDurationMs}ms`,
-                    }}
-                    aria-label={`升降機而家喺 ${formatFloor(floor)}`}
-                  >
-                    <span className="apt-cabin-window">
-                      {movingDir === 'up' ? '▲' : movingDir === 'down' ? '▼' : '🛗'}
-                    </span>
-                    <span className="apt-cabin-floor">
-                      {floor === 0 ? '地下' : floor}
-                    </span>
-                  </div>
-                )}
-              </div>
-            </figure>
-          )
-        })}
+        <div className="cabin-interior-box">
+          {people.length === 0 ? (
+            <p className="cabin-empty-text">入面冇人</p>
+          ) : (
+            <div className="people-grid">
+              {people.map((person, idx) => (
+                <div key={person.id} className={`person-slot person-${person.status}`}>
+                  <PersonSvg colorIndex={idx} />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <p className="cabin-ground-note">提提你：地下 = 0 樓</p>
       </div>
+
+      {/* 一張由天台到地下嘅大廈。升降機箱跟住樓層上落。 */}
+      <figure className="art-board">
+        <figcaption className="art-caption">地下至 20 樓</figcaption>
+        <div className="apt-building-scroll" ref={scrollerRef}>
+          <div className="art-stage" ref={stageRef}>
+            <img
+              src="/backgrounds/apt-full.jpg"
+              alt="大廈由地下至 20 樓"
+              onLoad={() => setImageReady(true)}
+            />
+            <div
+              className="apt-cabin"
+              style={{
+                left: SHAFT.left,
+                width: SHAFT.width,
+                top: cabinTop,
+                height: cabinHeight,
+                transitionDuration: `${moveDurationMs}ms`,
+              }}
+              aria-label={`升降機而家喺 ${formatFloor(floor)}`}
+            >
+              <span className="apt-cabin-window">
+                {movingDir === 'up' ? '▲' : movingDir === 'down' ? '▼' : '🛗'}
+              </span>
+              <span className="apt-cabin-floor">{floor === 0 ? '地下' : floor}</span>
+            </div>
+          </div>
+        </div>
+      </figure>
     </div>
   )
 }

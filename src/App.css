@@ -1586,6 +1586,14 @@
   margin-bottom: 4px;
 }
 
+/* 成棟大廈好高，視窗入面可以上下捲，數字按鈕先唔會被推到好遠 */
+.apt-building-scroll {
+  max-height: min(70vh, 720px);
+  overflow-y: auto;
+  border-radius: 18px;
+  background: #f6edd6;
+}
+
 .apt-cabin {
   position: absolute;
   z-index: 2;
