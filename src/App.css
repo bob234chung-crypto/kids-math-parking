@@ -1576,6 +1576,53 @@
   margin: 0;
 }
 
+.art-board.is-active-section .art-stage {
+  outline: 4px solid #f59e0b;
+  outline-offset: 3px;
+  border-radius: 18px;
+}
+
+.apt-people-card {
+  margin-bottom: 4px;
+}
+
+.apt-cabin {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: rgba(255, 210, 63, 0.94);
+  border: 3px solid #b45309;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  transition-property: top;
+  transition-timing-function: ease-in-out;
+}
+
+.apt-cabin-window {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70%;
+  height: 42%;
+  border-radius: 4px;
+  background: #e0f2fe;
+  border: 2px solid #0369a1;
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: #0c4a6e;
+}
+
+.apt-cabin-floor {
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #78350f;
+  line-height: 1;
+}
+
 .art-caption {
   margin: 0 0 6px;
   text-align: center;
