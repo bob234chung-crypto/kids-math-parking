@@ -1,0 +1,31 @@
+/* 全個網頁共用嘅基本樣式 */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  /* 優先用香港繁體中文字型 */
+  font-family: 'PingFang HK', 'Microsoft JhengHei', 'Noto Sans HK', sans-serif;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #222;
+  background: #fff8e7;
+  /* 平板觸控：避免雙擊放大，同埋減少意外下拉重新整理 */
+  touch-action: manipulation;
+  overscroll-behavior-y: none;
+  /* iPad 瀏海／圓角安全區 */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}

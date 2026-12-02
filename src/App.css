@@ -1,0 +1,1658 @@
+/* =============================================
+   幼兒數學遊戲樣式
+   特點：字大、按鈕大、顏色鮮明、適合 iPad 觸控
+   ============================================= */
+
+/* ---------- 主頁 ---------- */
+.home-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+
+.home-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.home-title {
+  margin: 0;
+  font-size: 2.6rem;
+  color: #2b2d42;
+  letter-spacing: 0.04em;
+}
+
+.home-subtitle {
+  margin: 8px 0 0;
+  font-size: 1.3rem;
+  color: #555;
+  font-weight: 600;
+}
+
+.home-section {
+  margin-bottom: 28px;
+}
+
+.section-label {
+  margin: 0 0 14px;
+  font-size: 1.4rem;
+  color: #2b2d42;
+}
+
+/* 三個場景大卡片 */
+.scene-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.choice-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 160px;
+  padding: 20px 14px;
+  border: 4px solid transparent;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.1);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s ease;
+  text-align: center;
+}
+
+.choice-card:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.choice-card.scene-blue {
+  background: #e8f4ff;
+  border-color: #b8dcff;
+}
+.choice-card.scene-blue.is-selected {
+  background: #3a86ff;
+  border-color: #1d5fd1;
+  color: #fff;
+  box-shadow: 0 6px 0 #1d5fd1;
+}
+
+.choice-card.scene-orange {
+  background: #fff0e0;
+  border-color: #ffd0a0;
+}
+.choice-card.scene-orange.is-selected {
+  background: #ff7b00;
+  border-color: #c95d00;
+  color: #fff;
+  box-shadow: 0 6px 0 #c95d00;
+}
+
+.choice-card.scene-purple {
+  background: #f3ebff;
+  border-color: #d6bfff;
+}
+.choice-card.scene-purple.is-selected {
+  background: #8338ec;
+  border-color: #5c1ec0;
+  color: #fff;
+  box-shadow: 0 6px 0 #5c1ec0;
+}
+
+.choice-icon {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.choice-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.choice-desc {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+/* 三個 Level 按鈕 */
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.level-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 110px;
+  padding: 16px 12px;
+  border: 4px solid #ffd23f;
+  border-radius: 20px;
+  background: #fff;
+  color: #2b2d42;
+  box-shadow: 0 6px 0 #e6b800;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.level-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #e6b800;
+}
+
+.level-btn.is-selected {
+  background: #ffd23f;
+  border-color: #d9a400;
+  box-shadow: 0 6px 0 #c99700;
+}
+
+.level-num {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.level-desc {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.level-count {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* 開始玩大按鈕 + 列印入口 */
+.home-start-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.btn-print-entry {
+  font-size: 1.4rem;
+}
+
+.big-btn {
+  min-width: 240px;
+  min-height: 72px;
+  padding: 16px 36px;
+  border: none;
+  border-radius: 999px;
+  font-size: 1.7rem;
+  font-weight: 800;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.big-btn:active:not(:disabled) {
+  transform: translateY(4px);
+}
+
+.big-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-start,
+.btn-primary,
+.btn-next {
+  background: #2ec45a;
+  color: #fff;
+  box-shadow: 0 7px 0 #1e8f3f;
+}
+
+.btn-start:active:not(:disabled),
+.btn-primary:active:not(:disabled),
+.btn-next:active:not(:disabled) {
+  box-shadow: 0 3px 0 #1e8f3f;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #2b2d42;
+  border: 4px solid #cbd5e1;
+  box-shadow: 0 6px 0 #cbd5e1;
+}
+
+.btn-secondary:active:not(:disabled) {
+  box-shadow: 0 2px 0 #cbd5e1;
+}
+
+/* ---------- 遊戲頁 ---------- */
+.game-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 20px 40px;
+}
+
+/* 頂部列 */
+.game-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.back-btn {
+  min-height: 52px;
+  padding: 8px 20px;
+  border: 3px solid #cbd5e1;
+  border-radius: 16px;
+  background: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #2b2d42;
+  box-shadow: 0 4px 0 #cbd5e1;
+}
+
+.back-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #cbd5e1;
+}
+
+.game-badge {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #ffe8a3;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #5c3d00;
+}
+
+.game-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-pill,
+.star-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.progress-pill {
+  background: #e8f4ff;
+  color: #1d5fd1;
+}
+
+.star-pill {
+  background: #fff3b0;
+  color: #9e6b00;
+  border: 2px solid #ffd23f;
+}
+
+.game-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 題目卡片 */
+.question-card {
+  padding: 24px 28px;
+  border-radius: 28px;
+  background: #fff;
+  border: 4px solid #ffe08a;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.question-id {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #888;
+  margin-bottom: 6px;
+}
+
+.question-text {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.45;
+  color: #1f2937;
+}
+
+/* 第 3 步將會換成動畫畫面嘅位置 */
+.scene-placeholder {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #f6f9ff;
+  border: 2px dashed #9ec5fe;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #2b5cab;
+}
+
+/* ---------- 反饋區（答啱 / 再試吓 / 提示） ---------- */
+.feedback-box {
+  padding: 22px 24px;
+  border-radius: 24px;
+  text-align: center;
+  animation: popIn 0.25s ease-out;
+}
+
+.feedback-box.is-correct {
+  background: #e9fbe9;
+  border: 4px solid #2ec45a;
+}
+
+.feedback-box.is-retry {
+  background: #fff3d6;
+  border: 4px solid #ffb703;
+  animation: gentleShake 0.35s ease;
+}
+
+.feedback-box.is-hint {
+  background: #fff3d6;
+  border: 4px solid #ff9f1c;
+}
+
+.feedback-celebrate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.big-star {
+  font-size: 3.4rem;
+  line-height: 1;
+}
+
+.praise-text {
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: #187935;
+}
+
+/* 大字彈出算式 */
+.formula-popup {
+  display: inline-block;
+  margin: 8px 0 12px;
+  padding: 14px 32px;
+  border-radius: 20px;
+  background: #fff;
+  border: 4px solid #2ec45a;
+  font-size: 2.8rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #1f2937;
+}
+
+.formula-popup.is-hint-formula {
+  border-color: #ff9f1c;
+  font-size: 2.3rem;
+}
+
+.answer-line {
+  margin: 0 0 18px;
+  font-size: 1.4rem;
+  color: #187935;
+}
+
+.retry-text {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #9c5700;
+}
+
+.hint-text {
+  margin: 10px 0 6px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #4b3600;
+}
+
+.hint-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.hint-guide {
+  font-size: 1.05rem;
+  color: #6b4c00;
+}
+
+.small-next-btn {
+  min-height: 48px;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 999px;
+  background: #ff9f1c;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #c97200;
+}
+
+.small-next-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #c97200;
+}
+
+/* ---------- 0–10 大數字按鈕 ---------- */
+.number-pad {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+}
+
+.num-btn {
+  min-height: 84px;
+  border: 4px solid #3a86ff;
+  border-radius: 22px;
+  background: #ffffff;
+  color: #1d4ed8;
+  font-size: 2.2rem;
+  font-weight: 900;
+  box-shadow: 0 7px 0 #3a86ff;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+}
+
+.num-btn:active:not(:disabled) {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 #3a86ff;
+}
+
+/* 撳錯咗嘅數字變灰，唔容易再誤撳 */
+.num-btn.is-wrong {
+  background: #e5e7eb;
+  border-color: #cbd5e1;
+  color: #9ca3af;
+  box-shadow: 0 3px 0 #cbd5e1;
+  transform: translateY(4px);
+  cursor: not-allowed;
+}
+
+/* 答啱嘅數字變綠色 */
+.num-btn.is-correct {
+  background: #2ec45a;
+  border-color: #1e8f3f;
+  color: #fff;
+  box-shadow: 0 7px 0 #1e8f3f;
+}
+
+.num-btn:disabled:not(.is-correct):not(.is-wrong) {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* ---------- 每 5 題總結頁 ---------- */
+.summary-card {
+  padding: 36px 28px;
+  border-radius: 32px;
+  background: #fff;
+  border: 5px solid #ffd23f;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  animation: popIn 0.25s ease-out;
+}
+
+.summary-title {
+  margin: 0 0 18px;
+  font-size: 2.4rem;
+  color: #2b2d42;
+}
+
+.summary-stars {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.summary-star {
+  font-size: 3.8rem;
+  line-height: 1;
+}
+
+.summary-star.is-empty {
+  color: #d1d5db;
+}
+
+.summary-score {
+  margin: 0 0 10px;
+  font-size: 1.6rem;
+  color: #1f2937;
+}
+
+.summary-message {
+  margin: 0 0 28px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #2ec45a;
+}
+
+.summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* ---------- 簡單動畫 ---------- */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gentleShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+/* =============================================
+   第 3 步：2D 停車場同升降機畫面 + 動畫樣式
+   ============================================= */
+.scene-card {
+  padding: 18px 20px 22px;
+  border-radius: 28px;
+  background: #ffffff;
+  border: 4px solid #cbd5e1;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.scene-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 頂部字幕列 + 重播按鈕 */
+.scene-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.scene-status {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 1.15rem;
+  font-weight: 800;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.scene-status.is-playing {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.replay-btn {
+  min-height: 48px;
+  padding: 8px 20px;
+  border: 3px solid #3a86ff;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 1.1rem;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #3a86ff;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.replay-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #3a86ff;
+}
+
+/* ---------- 細停車場（四色 2 × 2） ---------- */
+.small-lots-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.small-lot {
+  border-radius: 20px;
+  padding: 10px 12px 14px;
+  border: 4px solid transparent;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.small-lot.is-active {
+  transform: scale(1.015);
+  box-shadow: 0 0 0 5px rgba(255, 210, 63, 0.85);
+}
+
+.small-lot.lot-blue {
+  background: #dbeafe;
+  border-color: #3b82f6;
+}
+.small-lot.lot-blue .lot-header {
+  color: #1e40af;
+}
+
+.small-lot.lot-yellow {
+  background: #fef9c3;
+  border-color: #eab308;
+}
+.small-lot.lot-yellow .lot-header {
+  color: #854d0e;
+}
+
+.small-lot.lot-pink {
+  background: #fce7f3;
+  border-color: #ec4899;
+}
+.small-lot.lot-pink .lot-header {
+  color: #9d174d;
+}
+
+.small-lot.lot-green {
+  background: #dcfce7;
+  border-color: #22c55e;
+}
+.small-lot.lot-green .lot-header {
+  color: #166534;
+}
+
+.lot-header {
+  font-size: 1.15rem;
+  font-weight: 900;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.small-bays-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+/* 車位格子（柏油地 + 白色車位線） */
+.parking-bay {
+  position: relative;
+  height: 112px;
+  border-radius: 12px 12px 6px 6px;
+  background: #475569;
+  border: 3px solid #ffffff;
+  border-bottom: 3px dashed rgba(255, 255, 255, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 6px 4px;
+  overflow: hidden;
+}
+
+.bay-label {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.65);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  z-index: 2;
+}
+
+.bay-car-wrap {
+  width: 100%;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.car-svg {
+  width: 52px;
+  height: 78px;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35));
+}
+
+/* ---------- 橙色停車場（十格框 2 × 5） ---------- */
+.orange-lot {
+  border-radius: 24px;
+  padding: 14px 16px 18px;
+  background: #ffedd5;
+  border: 5px solid #ff7b00;
+}
+
+.orange-header {
+  color: #9a3412;
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+}
+
+.ten-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ten-frame-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.orange-bay {
+  height: 116px;
+}
+
+/* 上行車位：上方係出入口（虛線） */
+.orange-bay.bay-top {
+  border-radius: 6px 6px 12px 12px;
+  border-top: 3px dashed rgba(255, 255, 255, 0.55);
+  border-bottom: 3px solid #ffffff;
+  justify-content: flex-start;
+}
+
+.orange-bay.bay-top .bay-label {
+  top: auto;
+  bottom: 4px;
+}
+
+/* ---------- 車駛入／駛出動畫 ---------- */
+/* 下方開口嘅車位（細停車場 & 橙色停車場下行）：由下面駛入／向下面駛走 */
+.car-anim-entering {
+  animation: carDriveInFromBottom 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.car-anim-leaving {
+  animation: carDriveOutToBottom 0.65s ease-in forwards;
+}
+
+/* 上方開口嘅車位（橙色停車場上行）：由上面駛入／向上面駛走 */
+.car-top-entering {
+  animation: carDriveInFromTop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.car-top-leaving {
+  animation: carDriveOutToTop 0.65s ease-in forwards;
+}
+
+@keyframes carDriveInFromBottom {
+  from {
+    transform: translateY(115%);
+    opacity: 0.2;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes carDriveOutToBottom {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+}
+
+@keyframes carDriveInFromTop {
+  from {
+    transform: translateY(-115%) rotate(180deg);
+    opacity: 0.2;
+  }
+  to {
+    transform: translateY(0) rotate(180deg);
+    opacity: 1;
+  }
+}
+
+@keyframes carDriveOutToTop {
+  from {
+    transform: translateY(0) rotate(180deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-120%) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+/* ---------- 升降機（左：升降機槽、右：升降機入面） ---------- */
+.elevator-stage {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.elevator-shaft-wrap {
+  padding: 12px 14px;
+  border-radius: 20px;
+  background: #f5f3ff;
+  border: 4px solid #8b5cf6;
+}
+
+.elevator-shaft-layout {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 10px;
+  height: 374px; /* 11 層 × 34px，一眼睇晒 0–10 樓 */
+}
+
+.floor-labels {
+  display: flex;
+  flex-direction: column;
+}
+
+.floor-label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  padding-right: 6px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #4c1d95;
+  border-radius: 8px;
+}
+
+.floor-label.is-ground {
+  color: #9a3412;
+}
+
+.floor-label.is-current {
+  background: #8b5cf6;
+  color: #ffffff;
+}
+
+.start-dot {
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: #fde047;
+  color: #713f12;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+/* 直立玻璃升降機槽 */
+.shaft-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%);
+  border: 3px solid #7c3aed;
+  overflow: hidden;
+}
+
+.shaft-row {
+  flex: 1;
+  border-bottom: 1px dashed rgba(124, 58, 237, 0.25);
+}
+
+.shaft-row:last-child {
+  border-bottom: none;
+}
+
+.shaft-row.is-ground {
+  background: rgba(251, 146, 60, 0.16);
+}
+
+.shaft-row.is-current {
+  background: rgba(139, 92, 246, 0.14);
+}
+
+/* 會順滑上落嘅升降機箱 */
+.shaft-cabin {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  height: calc(100% / 11);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: #ffd23f;
+  border: 3px solid #b45309;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  transition-property: bottom;
+  transition-timing-function: ease-in-out;
+  z-index: 3;
+}
+
+.cabin-mini-badge {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #78350f;
+  line-height: 1;
+}
+
+/* 右邊放大版「升降機入面」 */
+.cabin-interior-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: #f0f9ff;
+  border: 4px solid #38bdf8;
+}
+
+.cabin-interior-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cabin-title {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #0369a1;
+}
+
+.cabin-floor-tag {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #0284c7;
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.cabin-interior-box {
+  flex: 1;
+  min-height: 220px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 3px solid #bae6fd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cabin-empty-text {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(48px, 68px));
+  gap: 10px 8px;
+  justify-content: center;
+  align-items: end;
+}
+
+.person-slot {
+  display: flex;
+  justify-content: center;
+}
+
+.person-svg {
+  width: 52px;
+  height: 70px;
+}
+
+.person-entering {
+  animation: personEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.person-leaving {
+  animation: personLeave 0.6s ease-in forwards;
+}
+
+@keyframes personEnter {
+  from {
+    transform: translateX(48px) scale(0.75);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes personLeave {
+  from {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(48px) scale(0.75);
+    opacity: 0;
+  }
+}
+
+.cabin-ground-note {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #9a3412;
+  background: #ffedd5;
+  padding: 6px 12px;
+  border-radius: 10px;
+}
+
+/* =============================================
+   3D 畫面容器同 3D / 2D 模式切換開關
+   ============================================= */
+.home-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.home-mode-label {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #334155;
+}
+
+.mode-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  border: 2px solid #cbd5e1;
+  gap: 4px;
+}
+
+.mode-btn {
+  min-height: 40px;
+  padding: 4px 14px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #475569;
+  font-size: 1rem;
+  font-weight: 800;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mode-switch-lg .mode-btn {
+  min-height: 46px;
+  padding: 6px 20px;
+  font-size: 1.1rem;
+}
+
+.mode-btn.is-active {
+  background: #3a86ff;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(58, 134, 255, 0.35);
+}
+
+/* 3D 畫布外框（防止觸控拖曳誤觸捲動或選字） */
+.canvas-3d-box {
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 3px solid #cbd5e1;
+  background: #eef6ff;
+  touch-action: pan-y;
+}
+
+.canvas-3d-parking {
+  height: 390px;
+}
+
+.canvas-3d-elevator {
+  height: 440px;
+}
+
+.loading-3d,
+.webgl-fallback {
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #475569;
+  text-align: center;
+  padding: 20px;
+}
+
+/* =============================================
+   第 4 步：列印任務咭頁面（螢幕預覽 + @media print）
+   ============================================= */
+.print-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 20px 60px;
+}
+
+.print-controls {
+  padding: 20px 24px;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 4px solid #cbd5e1;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  margin-bottom: 28px;
+}
+
+.print-controls-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.print-title {
+  margin: 0;
+  font-size: 1.6rem;
+  color: #2b2d42;
+}
+
+.print-action-btn {
+  min-height: 54px;
+  padding: 10px 26px;
+  border: none;
+  border-radius: 999px;
+  background: #2ec45a;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 800;
+  box-shadow: 0 5px 0 #1e8f3f;
+}
+
+.print-action-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #1e8f3f;
+}
+
+.print-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.filter-label {
+  min-width: 84px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #334155;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-pill {
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 3px solid #cbd5e1;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.filter-pill.is-selected {
+  background: #3a86ff;
+  border-color: #1d5fd1;
+  color: #fff;
+}
+
+.print-tip-box {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #eff6ff;
+  border: 2px solid #bfdbfe;
+}
+
+.print-summary-text {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+  color: #1e3a8a;
+}
+
+.print-guide-text {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #3b5998;
+}
+
+.print-empty {
+  padding: 40px;
+  text-align: center;
+  background: #fff;
+  border-radius: 20px;
+  font-size: 1.3rem;
+  color: #64748b;
+}
+
+/* 螢幕上預覽嘅 A4 紙張樣式 */
+.print-sheets-container {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.print-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sheet-preview-label {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #475569;
+  padding-left: 4px;
+}
+
+.print-sheet {
+  width: 100%;
+  max-width: 794px; /* 螢幕上模擬 A4 比例（210:297） */
+  aspect-ratio: 210 / 297;
+  margin: 0 auto;
+  padding: 18px;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* 2 欄 × 4 行 = 一頁 8 張咭 */
+.cards-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+}
+
+/* 單張任務咭（虛線方便列印後剪開） */
+.task-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border: 1.5px dashed #94a3b8;
+  background: #ffffff;
+  overflow: hidden;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.task-card.is-empty-slot {
+  background: #fafafa;
+}
+
+.task-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.task-card-id {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #1e293b;
+  letter-spacing: 0.03em;
+}
+
+.task-card-meta,
+.task-card-back-tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.card-scene-small_parking .task-card-meta {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.card-scene-orange_parking .task-card-meta {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.card-scene-elevator .task-card-meta {
+  background: #f3e8ff;
+  color: #6b21a8;
+}
+
+.task-card-back-tag {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* 正面題目文字 */
+.task-card-question {
+  flex: 1;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #111827;
+}
+
+/* 背面答案同大字算式 */
+.task-card-answer-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.task-card-answer {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #166534;
+}
+
+.task-card-formula {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #111827;
+  line-height: 1.15;
+}
+
+.task-card-ground-note {
+  margin-top: 2px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #9a3412;
+}
+
+/* 答題區：反饋 + 數字按鈕。直向時跟住畫面下面排 */
+.answer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- 細螢幕／直向平板適配（放喺最後確保覆蓋桌面樣式） ---------- */
+@media (max-width: 720px) {
+  .scene-grid,
+  .level-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .choice-card {
+    min-height: 110px;
+  }
+
+  .number-pad {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .num-btn {
+    min-height: 76px;
+    font-size: 2rem;
+  }
+
+  .question-text {
+    font-size: 1.55rem;
+  }
+
+  .formula-popup {
+    font-size: 2.1rem;
+    padding: 12px 20px;
+  }
+
+  .small-lots-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .elevator-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .orange-bay {
+    height: 98px;
+  }
+
+  .car-svg {
+    width: 42px;
+    height: 64px;
+  }
+
+  .canvas-3d-parking {
+    height: 300px;
+  }
+
+  .canvas-3d-elevator {
+    height: 360px;
+  }
+
+  .print-sheet {
+    aspect-ratio: auto;
+    padding: 8px;
+  }
+
+  .task-card {
+    min-height: 140px;
+    padding: 8px 10px;
+  }
+
+  .task-card-question {
+    font-size: 0.95rem;
+  }
+
+  .task-card-formula {
+    font-size: 1.45rem;
+  }
+}
+
+/* ---------- 橫向平板（iPad 橫放）：畫面同數字按鈕並排，少啲要碌 ---------- */
+@media (min-width: 900px) and (max-height: 900px) {
+  .game-page {
+    max-width: 1180px;
+    padding: 10px 16px 16px;
+  }
+
+  .game-topbar {
+    margin-bottom: 10px;
+  }
+
+  .game-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.85fr);
+    gap: 12px 16px;
+    align-items: start;
+  }
+
+  .question-card {
+    grid-column: 1 / -1;
+    padding: 12px 18px;
+  }
+
+  .question-text {
+    font-size: 1.45rem;
+  }
+
+  .scene-card {
+    grid-column: 1;
+    padding: 12px 14px 14px;
+  }
+
+  .answer-column {
+    grid-column: 2;
+    gap: 12px;
+  }
+
+  .canvas-3d-parking {
+    height: 300px;
+  }
+
+  .canvas-3d-elevator {
+    height: 340px;
+  }
+
+  .number-pad {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .num-btn {
+    min-height: 72px;
+    font-size: 1.9rem;
+  }
+
+  .big-btn {
+    min-height: 60px;
+    font-size: 1.35rem;
+  }
+}
+
+/* =============================================
+   A4 紙列印專用樣式（@media print）
+   每頁嚴格排 8 張咭（2 欄 × 4 行）
+   ============================================= */
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 16px;
+  }
+
+  /* 隱藏控制列、預覽標題等唔需要列印嘅嘢 */
+  .no-print {
+    display: none !important;
+  }
+
+  .print-page {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-sheets-container,
+  .print-pair {
+    display: block !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* 每一張 .print-sheet 就係一頁 A4（預留 10mm 邊界，高 275mm 避免多出空白頁） */
+  .print-sheet {
+    width: 190mm !important;
+    max-width: none !important;
+    height: 275mm !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  /* 最後一頁後面唔分頁，避免印多一張空白紙 */
+  .print-pair:last-child .print-sheet:last-of-type {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .task-card {
+    padding: 5mm 6mm;
+    border: 0.4mm dashed #888888;
+  }
+
+  .task-card.is-empty-slot {
+    background: #ffffff;
+  }
+
+  .task-card-id {
+    font-size: 11pt;
+  }
+
+  .task-card-meta,
+  .task-card-back-tag {
+    font-size: 9pt;
+  }
+
+  .task-card-question {
+    font-size: 14pt;
+    line-height: 1.4;
+  }
+
+  .task-card-answer {
+    font-size: 13pt;
+  }
+
+  .task-card-formula {
+    font-size: 24pt;
+  }
+
+  .task-card-ground-note {
+    font-size: 11pt;
+  }
+}

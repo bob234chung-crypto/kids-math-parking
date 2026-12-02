@@ -1,0 +1,337 @@
+[
+  {
+    "id": "S1-01",
+    "scene": "small_parking",
+    "level": 1,
+    "question": "藍色停車場有 1 架車，再泊入 2 架，而家有幾多架？",
+    "answer": 3,
+    "unit": "架",
+    "formula": "1 + 2 = 3",
+    "hint": "先數原本嗰 1 架，再數埋泊入嘅 2 架。",
+    "setup": { "lots": { "blue": 1 } },
+    "steps": [{ "action": "add", "count": 2, "lot": "blue" }]
+  },
+  {
+    "id": "S1-02",
+    "scene": "small_parking",
+    "level": 1,
+    "question": "黃色停車場有 3 架車，駛走 2 架，而家有幾多架？",
+    "answer": 1,
+    "unit": "架",
+    "formula": "3 − 2 = 1",
+    "hint": "3 架車走咗 2 架，數吓剩返幾多架。",
+    "setup": { "lots": { "yellow": 3 } },
+    "steps": [{ "action": "remove", "count": 2, "lot": "yellow" }]
+  },
+  {
+    "id": "S1-03",
+    "scene": "small_parking",
+    "level": 1,
+    "question": "藍色停車場有 3 架車，粉紅色停車場有 2 架車，合共有幾多架？",
+    "answer": 5,
+    "unit": "架",
+    "formula": "3 + 2 = 5",
+    "hint": "數完藍色嘅 3 架，再接住數粉紅色嘅 2 架。",
+    "setup": { "lots": { "blue": 3, "pink": 2 } }
+  },
+  {
+    "id": "S2-01",
+    "scene": "small_parking",
+    "level": 2,
+    "question": "綠色停車場泊入 2 架車之後，而家有 3 架。原本有幾多架？",
+    "answer": 1,
+    "unit": "架",
+    "formula": "3 − 2 = 1",
+    "hint": "將啱啱泊入嘅 2 架車拎走，就係原本有幾多架。",
+    "setup": { "lots": { "green": 3 } }
+  },
+  {
+    "id": "S2-02",
+    "scene": "small_parking",
+    "level": 2,
+    "question": "粉紅色停車場駛走 1 架車之後，剩返 2 架。原本有幾多架？",
+    "answer": 3,
+    "unit": "架",
+    "formula": "2 + 1 = 3",
+    "hint": "將駛走咗嘅 1 架車擺返入去，數吓有幾多架。",
+    "setup": { "lots": { "pink": 2 } }
+  },
+  {
+    "id": "S2-03",
+    "scene": "small_parking",
+    "level": 2,
+    "question": "藍色停車場有 1 架車，要再泊入幾多架，先會泊滿 3 個車位？",
+    "answer": 2,
+    "unit": "架",
+    "formula": "3 − 1 = 2",
+    "hint": "數吓仲有幾多個空車位。",
+    "setup": { "lots": { "blue": 1 } }
+  },
+  {
+    "id": "S3-01",
+    "scene": "small_parking",
+    "level": 3,
+    "question": "藍色停車場有 3 架車，黃色停車場有 2 架車。藍色駛走 1 架之後，兩個停車場合共有幾多架？",
+    "answer": 4,
+    "unit": "架",
+    "formula": "3 + 2 − 1 = 4",
+    "hint": "先加埋兩個停車場，再減走駛走咗嗰 1 架。",
+    "setup": { "lots": { "blue": 3, "yellow": 2 } },
+    "steps": [{ "action": "remove", "count": 1, "lot": "blue" }]
+  },
+  {
+    "id": "S3-02",
+    "scene": "small_parking",
+    "level": 3,
+    "question": "黃色停車場有 2 架車，綠色停車場有 3 架車。再泊 1 架入黃色停車場，兩個停車場合共有幾多架？",
+    "answer": 6,
+    "unit": "架",
+    "formula": "2 + 3 + 1 = 6",
+    "hint": "先加埋兩個停車場，再加埋新泊入嗰 1 架。",
+    "setup": { "lots": { "yellow": 2, "green": 3 } },
+    "steps": [{ "action": "add", "count": 1, "lot": "yellow" }]
+  },
+  {
+    "id": "S3-03",
+    "scene": "small_parking",
+    "level": 3,
+    "question": "藍色同粉紅色停車場都泊滿咗（每個 3 架），綠色停車場有 2 架車，合共有幾多架？",
+    "answer": 8,
+    "unit": "架",
+    "formula": "3 + 3 + 2 = 8",
+    "hint": "逐個停車場數，數完一個再接住數下一個。",
+    "setup": { "lots": { "blue": 3, "pink": 3, "green": 2 } }
+  },
+
+  {
+    "id": "O1-01",
+    "scene": "orange_parking",
+    "level": 1,
+    "question": "橙色停車場有 4 架車，再泊入 3 架，而家有幾多架？",
+    "answer": 7,
+    "unit": "架",
+    "formula": "4 + 3 = 7",
+    "hint": "由 4 開始，再數多 3 個：5、6、7。",
+    "setup": { "cars": 4 },
+    "steps": [{ "action": "add", "count": 3 }]
+  },
+  {
+    "id": "O1-02",
+    "scene": "orange_parking",
+    "level": 1,
+    "question": "橙色停車場有 8 架車，駛走 3 架，而家有幾多架？",
+    "answer": 5,
+    "unit": "架",
+    "formula": "8 − 3 = 5",
+    "hint": "數吓駛走咗 3 架之後，剩返幾多架。",
+    "setup": { "cars": 8 },
+    "steps": [{ "action": "remove", "count": 3 }]
+  },
+  {
+    "id": "O1-03",
+    "scene": "orange_parking",
+    "level": 1,
+    "question": "橙色停車場有 5 架車，再泊入 5 架，而家有幾多架？",
+    "answer": 10,
+    "unit": "架",
+    "formula": "5 + 5 = 10",
+    "hint": "上面一行 5 架，下面一行 5 架。",
+    "setup": { "cars": 5 },
+    "steps": [{ "action": "add", "count": 5 }]
+  },
+  {
+    "id": "O2-01",
+    "scene": "orange_parking",
+    "level": 2,
+    "question": "橙色停車場泊入 4 架車之後，而家有 9 架。原本有幾多架？",
+    "answer": 5,
+    "unit": "架",
+    "formula": "9 − 4 = 5",
+    "hint": "將啱啱泊入嘅 4 架車拎走，就係原本有幾多架。",
+    "setup": { "cars": 9 }
+  },
+  {
+    "id": "O2-02",
+    "scene": "orange_parking",
+    "level": 2,
+    "question": "橙色停車場駛走 3 架車之後，剩返 4 架。原本有幾多架？",
+    "answer": 7,
+    "unit": "架",
+    "formula": "4 + 3 = 7",
+    "hint": "將駛走咗嘅 3 架車擺返入去，數吓有幾多架。",
+    "setup": { "cars": 4 }
+  },
+  {
+    "id": "O2-03",
+    "scene": "orange_parking",
+    "level": 2,
+    "question": "橙色停車場有 6 架車，要再泊入幾多架，先會泊滿 10 個車位？",
+    "answer": 4,
+    "unit": "架",
+    "formula": "10 − 6 = 4",
+    "hint": "數吓仲有幾多個空車位。",
+    "setup": { "cars": 6 }
+  },
+  {
+    "id": "O3-01",
+    "scene": "orange_parking",
+    "level": 3,
+    "question": "橙色停車場有 6 架車，駛走 2 架，再泊入 5 架，而家有幾多架？",
+    "answer": 9,
+    "unit": "架",
+    "formula": "6 − 2 + 5 = 9",
+    "hint": "",
+    "setup": { "cars": 6 },
+    "steps": [
+      { "action": "remove", "count": 2 },
+      { "action": "add", "count": 5 }
+    ]
+  },
+  {
+    "id": "O3-02",
+    "scene": "orange_parking",
+    "level": 3,
+    "question": "橙色停車場有 3 架車，泊入 4 架，再駛走 2 架，而家有幾多架？",
+    "answer": 5,
+    "unit": "架",
+    "formula": "3 + 4 − 2 = 5",
+    "hint": "一步一步嚟：先計 3 + 4，再減 2。",
+    "setup": { "cars": 3 },
+    "steps": [
+      { "action": "add", "count": 4 },
+      { "action": "remove", "count": 2 }
+    ]
+  },
+  {
+    "id": "O3-03",
+    "scene": "orange_parking",
+    "level": 3,
+    "question": "橙色停車場泊滿咗 10 架車，駛走 3 架，再駛走 4 架，而家有幾多架？",
+    "answer": 3,
+    "unit": "架",
+    "formula": "10 − 3 − 4 = 3",
+    "hint": "一步一步嚟：先計 10 − 3，再減 4。",
+    "setup": { "cars": 10 },
+    "steps": [
+      { "action": "remove", "count": 3 },
+      { "action": "remove", "count": 4 }
+    ]
+  },
+
+  {
+    "id": "E1-01",
+    "scene": "elevator",
+    "level": 1,
+    "question": "升降機喺 3 樓，上 4 層，去到幾樓？",
+    "answer": 7,
+    "unit": "樓",
+    "formula": "3 + 4 = 7",
+    "hint": "由 3 樓開始，向上數 4 層：4、5、6、7。",
+    "setup": { "floor": 3, "people": 1 },
+    "steps": [{ "action": "up", "count": 4 }]
+  },
+  {
+    "id": "E1-02",
+    "scene": "elevator",
+    "level": 1,
+    "question": "升降機喺 8 樓，落 3 層，去到幾樓？",
+    "answer": 5,
+    "unit": "樓",
+    "formula": "8 − 3 = 5",
+    "hint": "由 8 樓開始，向下數 3 層：7、6、5。",
+    "setup": { "floor": 8, "people": 1 },
+    "steps": [{ "action": "down", "count": 3 }]
+  },
+  {
+    "id": "E1-03",
+    "scene": "elevator",
+    "level": 1,
+    "question": "升降機入面有 2 個人，再入 3 個人，而家有幾多人？",
+    "answer": 5,
+    "unit": "個人",
+    "formula": "2 + 3 = 5",
+    "hint": "先數原本嘅 2 個人，再數埋入嚟嘅 3 個人。",
+    "setup": { "floor": 4, "people": 2 },
+    "steps": [{ "action": "add", "count": 3 }]
+  },
+  {
+    "id": "E2-01",
+    "scene": "elevator",
+    "level": 2,
+    "question": "升降機上咗 3 層之後，到咗 7 樓。原本喺幾樓？",
+    "answer": 4,
+    "unit": "樓",
+    "formula": "7 − 3 = 4",
+    "hint": "由 7 樓向下數返 3 層。",
+    "setup": { "floor": 7, "people": 1 }
+  },
+  {
+    "id": "E2-02",
+    "scene": "elevator",
+    "level": 2,
+    "question": "升降機落咗 2 層之後，到咗地下（0 樓）。原本喺幾樓？",
+    "answer": 2,
+    "unit": "樓",
+    "formula": "0 + 2 = 2",
+    "hint": "由地下（0 樓）向上數返 2 層。",
+    "setup": { "floor": 0, "people": 1 }
+  },
+  {
+    "id": "E2-03",
+    "scene": "elevator",
+    "level": 2,
+    "question": "升降機出咗 2 個人之後，剩返 3 個人。原本有幾多人？",
+    "answer": 5,
+    "unit": "個人",
+    "formula": "3 + 2 = 5",
+    "hint": "將出咗去嘅 2 個人加返入嚟。",
+    "setup": { "floor": 6, "people": 3 }
+  },
+  {
+    "id": "E3-01",
+    "scene": "elevator",
+    "level": 3,
+    "question": "升降機喺地下（0 樓），上 6 層，再落 2 層，而家喺幾樓？",
+    "answer": 4,
+    "unit": "樓",
+    "formula": "0 + 6 − 2 = 4",
+    "hint": "一步一步嚟：先上到 6 樓，再落 2 層。",
+    "setup": { "floor": 0, "people": 1 },
+    "steps": [
+      { "action": "up", "count": 6 },
+      { "action": "down", "count": 2 }
+    ]
+  },
+  {
+    "id": "E3-02",
+    "scene": "elevator",
+    "level": 3,
+    "question": "升降機喺 9 樓，落 4 層，再落 5 層，而家喺幾樓？",
+    "answer": 0,
+    "unit": "樓",
+    "formula": "9 − 4 − 5 = 0",
+    "hint": "一步一步嚟：先落到 5 樓，再落 5 層。落到最底就係地下（0 樓）。",
+    "setup": { "floor": 9, "people": 1 },
+    "steps": [
+      { "action": "down", "count": 4 },
+      { "action": "down", "count": 5 }
+    ]
+  },
+  {
+    "id": "E3-03",
+    "scene": "elevator",
+    "level": 3,
+    "question": "升降機有 4 個人，喺 2 樓出咗 1 個人，喺 3 樓再入 3 個人，而家有幾多人？",
+    "answer": 6,
+    "unit": "個人",
+    "formula": "4 − 1 + 3 = 6",
+    "hint": "一步一步嚟：先計 4 − 1，再加 3。",
+    "setup": { "floor": 0, "people": 4 },
+    "steps": [
+      { "action": "up", "count": 2 },
+      { "action": "remove", "count": 1 },
+      { "action": "up", "count": 1 },
+      { "action": "add", "count": 3 }
+    ]
+  }
+]
